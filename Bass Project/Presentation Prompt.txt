@@ -1,0 +1,249 @@
+Project Presentation
+
+NOTE: Please review the following announcements related to project expectations:
+
+Project submission and presentation clarifications
+Expectations for explaining methods not covered in class
+Upload your presentation slides by Wednesday, December 2, at 11:59 p.m. Central. Presentations take place in class on Thursday, December 3. The presentation is worth 20 of the project's 100 points.
+
+During class, I will randomly select a subset of students to share their presentations within the available time, so be prepared to present your work. Distance students may join by Zoom; I will select presenters from those attending in person or online.
+
+Your presentation should cover your approach, main findings, validation evidence and limitations. See the Course Project Overview for the project's expectations. Presentation length and grading details will be posted here.
+
+Your grade is based only on the slides. Presentation of them is for the benefit of yourself and the audience.
+
+Announcement: Project submission and presentation clarifications:
+Project clarifications...
+Hello, class.
+
+A few questions about the project came up at the end of today's lecture. The following points should clarify.
+
+First, there is one correction I need to make from what was said in class - since I'm grading the presentation itself separate from the final deliverable, you will need to upload a set of slides that you will present from. Your live presentation can go beyond the slides, but that is optional.
+
+Why? Not all students are able to attend the presentations, and there isn't enough time for everyone to present anyway. But I do want to see how everyone reduces their work to something shareable. So I will grade the slides. The live presentations are for the benefit of the class, and for those presenting.
+
+Presentations on Thurs Dec 3rd will be given by those in attendance. For the reasons outlined above, I can't deduct points for not presenting. This gives me limited options for encouraging attendance and presentations. To address that I'll offer a 5pt bonus to the overall project grade for anyone that presents. I will take volunteers first, then randomly select from those in attendance for the remaining slots.
+
+You do not need to provide a separate written report with the final deliverable. It is sufficient to include that material in the notebook as markdown, etc. Use headings to make the structure of your work clear, separating problem, analysis, conclusions as best fit your work.
+
+I will get feedback to you on the project check-ins (part 2) as quickly as possible so that you have it in time to account for. Your final grade won't depend on addressing all comments, but I recommend that you do what you can to incorporate the most valuable feedback.
+
+To boil it down:
+
+Submit your work in progress for part 2. Review the feedback and address what you feel is most impactful in the time available.
+Build out a structured notebook with the problem, analysis, and interpretations. Do good work applying the course concepts. This is the primary outcome for the project and it gets submitted as Project Final Report and Supporting Analysis (Dec 4)
+Prepare materials that could be shared with the class on Dec 3. It should reduce your work into an effective ~7 minute presentation. Submit it to Project Presentation (Dec 2)
+Attend class on Dec 3 to learn from others, give constructive criticism, and possibly present your own work for 5pt bonus on your total project grade.
+I hope that helps clarify everything. Please respond with questions if not. Sorry for the confusion. Presentations in a distance class make everything complicated.
+
+Dan
+
+Announcement: Expectations for explaining methods not covered in class:
+Project feedback and presentation expectations
+Hello, class.
+
+All individual Project Part 2 comments are now posted. A few students also received follow-on comments, so please check your submission comments again even if you have already read the initial feedback.
+
+As you revise, revisit the earlier announcement on check-in feedback and next steps. That guidance still applies alongside your individual comments.
+
+One additional expectation for the presentations: if a method we did not cover in class is central to your analysis or conclusions, briefly explain it in your presentation. Give enough context for the audience to understand its purpose, why you chose it, and what its results mean, including any limitation important to your conclusion. Keep this proportionate to the presentation time, with the main emphasis on your question, findings and interpretation. Supporting tools and methods used only incidentally do not need separate explanations.
+
+Dan
+
+Course Project Overview:
+The individual course project is worth 30% of your course grade. Choose a real-world dataset that interests you and apply the methods from this course to learn something about it. The direction is largely up to you. Aim for an analysis you would be willing to share in a research or professional portfolio.
+
+Choose Your Data
+Data relevant to your research, work, or personal interests are encouraged. Public sources such as Kaggle, government data portals, and research repositories are also fine. Your analysis must be your own work.
+
+Attribute the source and understand what the observations and measurements represent.
+Choose non-trivial data. As a default, use at least 1,000 observations, preferably 2,000 or more, and 10 or more useful features. If a smaller dataset or fewer features make sense for your analysis, especially for time series, explain why and ask for approval. I will be reasonable if you can explain why the data are interesting and suitable.
+Do not use datasets from this course's lectures, homework, or textbooks, datasets bundled with popular Python data-science or machine-learning libraries, or other widely used teaching and toy datasets. The purpose is to give you something that requires your own investigation.
+Confirm that you can access the data and share enough of the work for it to be reviewed. Do not use sensitive information or data that should not be shared. Discuss any access restrictions with me before committing to the dataset.
+Keep the size manageable for the tools you will use. A documented sample of a very large dataset may be appropriate.
+I may ask you to choose different data if the proposed dataset is unsuitable. If you are extending earlier research or workplace analysis, explain what new work you will contribute through this project. Your questions and methods can develop as you explore the data and as we cover the remaining course material.
+
+Develop and Validate the Analysis
+Explain why your representation and methods fit the question. Compare your results with a credible baseline or alternative, and use validation checks suited to the conclusion you want to draw. For clustering, that might mean examining whether groups persist under reasonable changes to the analysis. For forecasting, it means evaluating on later observations and comparing against a simple forecast.
+
+Interpret what you find, including uncertainty, sensitivity to your choices, and limitations. Explain why the result matters and what someone could reasonably do with it. Consider the consequences of errors and any responsible-use concerns raised by the data or application. A weak or absent pattern can still support a worthwhile project when you investigate it carefully and explain what the evidence establishes.
+
+Do your analysis in Jupyter or Marimo, combining code, results, and written explanations. Include the data or instructions for obtaining it, and make sure the analysis runs from start to finish. You may use AI tools under the course policy, but you remain responsible for checking the work and explaining your analytical decisions.
+
+Project Components
+The project has four graded components totaling 100 points.
+
+Component	Points	What you will share
+Part 1: Question and dataset discussion	5	Your candidate data, why they interest you, and what you might investigate. Your post will be visible to classmates.
+Part 2: Progress report	15	A short update with initial findings and supporting evidence, your interpretation, difficulties or limitations, and next steps.
+Presentation	20	Your approach, main findings, validation evidence, and limitations.
+Final report and supporting analysis	60	The completed analysis, with a clear account of your methods, findings, validation, conclusions, and supporting work.
+See the individual Canvas assignments for deadlines and details.
+
+
+
+
+A, B = "Yes (Restricted)", "No"
+outcome = "Median_Avg_Weight"
+
+def event_bootstrap(data, column, a=A, b=B, seed=SEED, n_boot=N_BOOT):
+    x = data.loc[data.Rule.eq(a), column].dropna().to_numpy(float)
+    y = data.loc[data.Rule.eq(b), column].dropna().to_numpy(float)
+    if min(len(x), len(y)) < 2:
+        raise ValueError(f"Insufficient tournaments for {column}")
+    rng = np.random.default_rng(seed)
+    draws = np.empty(n_boot)
+    for i in range(n_boot):
+        draws[i] = rng.choice(x, len(x), replace=True).mean() - rng.choice(y, len(y), replace=True).mean()
+    low, high = np.quantile(draws, [.025, .975])
+    return {"n_permitted": len(x), "n_prohibited": len(y), "difference": x.mean()-y.mean(),
+            "lower": low, "upper": high, "draws": draws}
+
+result = event_bootstrap(season, outcome)
+primary_table = pd.DataFrame([
+    {"Group / comparison": "Permitted (restricted)", "Events": str(result["n_permitted"]),
+     "Mean / difference (lb/fish)": season.loc[season.Rule.eq(A), outcome].mean()},
+    {"Group / comparison": "Prohibited", "Events": str(result["n_prohibited"]),
+     "Mean / difference (lb/fish)": season.loc[season.Rule.eq(B), outcome].mean()},
+    {"Group / comparison": "Permitted minus prohibited", "Events": "—",
+     "Mean / difference (lb/fish)": result["difference"],
+     "95% lower": result["lower"], "95% upper": result["upper"]},
+])
+show_table(primary_table, "Table 3. Tournament-bootstrap comparison: permitted minus prohibited")
+print(f"Bootstrap resamples: {N_BOOT:,}; interval includes zero: {result['lower'] <= 0 <= result['upper']}.")
+
+# fig, ax = plt.subplots(figsize=(8, 3.4))
+# for i, rule in enumerate([B, A]):
+#     subset = season.loc[season.Rule.eq(rule), outcome].to_numpy()
+#     ax.scatter(subset, np.full(len(subset), i), s=50, alpha=.8)
+#     ax.scatter([subset.mean()], [i], marker="D", s=65, color="black", label="Group mean" if i == 0 else None)
+# ax.set_yticks([0, 1], ["Prohibited (4 events)", "Permitted, restricted (5 events)"])
+# ax.set(xlabel="Tournament median of angler average fish weight (lb/fish)", title="Each point is one 2026 Elite tournament")
+# ax.legend()
+# plt.tight_layout()
+# plt.show()
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
+# Create a display dataframe
+plot_df = season.copy()
+
+# Sort by outcome value
+plot_df = plot_df.sort_values(outcome).reset_index(drop=True)
+
+# Create labels
+# Replace with tournament names if you have them
+# plot_df["Label"] = [f"Event {i+1}" for i in range(len(plot_df))]
+# plot_df["Label"] = plot_df["Waterbody"]
+plot_df["Label"] = plot_df["Waterbody"].replace({
+    "Tennessee-Tombigbee Waterway": "Tennessee-Tombigbee\nWaterway",
+    "Pasquotank River / Albemarle Sound": "Pasquotank River /\nAlbemarle Sound"
+})
+# plot_df["Label"] = [f"{plot_df['Year'][i]} {plot_df['Waterbody'][i]}" for i in range(len(plot_df))]
+
+colors = {
+    A: "#F58518",  # Permitted
+    B: "#4C78A8"   # Prohibited
+}
+
+fig, ax = plt.subplots(figsize=(8, 5.5))
+
+for i, row in plot_df.iterrows():
+
+    ax.hlines(
+        y=i,
+        xmin=0,
+        xmax=row[outcome],
+        color="lightgray",
+        # color="#d9d9d9",
+        linewidth=1
+    )
+
+    ax.scatter(
+        row[outcome],
+        i,
+        s=120,
+        color=colors[row["Rule"]],
+        edgecolor="black",
+        linewidth=0.7,
+        zorder=3
+    )
+
+ax.set_yticks(range(len(plot_df)))
+ax.set_yticklabels(plot_df["Label"])
+
+ax.set_xlabel("Tournament median angler average fish weight (lb/fish)")
+ax.set_title("2026 Bassmaster Elite Series tournaments")
+
+ax.grid(axis="x", alpha=0.25)
+
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+
+legend_elements = [
+    Line2D(
+        [0], [0],
+        marker='o',
+        color='w',
+        label='Permitted, restricted',
+        markerfacecolor=colors[A],
+        markeredgecolor='black',
+        markersize=8
+    ),
+    Line2D(
+        [0], [0],
+        marker='o',
+        color='w',
+        label='Prohibited',
+        markerfacecolor=colors[B],
+        markeredgecolor='black',
+        markersize=8
+    ),
+    Line2D(
+        [0], [0],
+        color=colors[A],
+        linestyle='--',
+        linewidth=2,
+        label='Permitted mean'
+    ),
+    Line2D(
+        [0], [0],
+        color=colors[B],
+        linestyle='--',
+        linewidth=2,
+        label='Prohibited mean'
+    )
+]
+
+ax.legend(
+    handles=legend_elements,
+    loc="lower right",
+    frameon=True
+)
+
+# Group means
+mean_perm = season.loc[season.Rule.eq(A), outcome].mean()
+mean_proh = season.loc[season.Rule.eq(B), outcome].mean()
+
+ax.axvline(
+    mean_perm,
+    color=colors[A],
+    linestyle="--",
+    linewidth=2,
+    alpha=0.8,
+    label="Permitted mean"
+)
+
+ax.axvline(
+    mean_proh,
+    color=colors[B],
+    linestyle="--",
+    linewidth=2,
+    alpha=0.8,
+    label="Prohibited mean"
+)
+
+plt.tight_layout()
+plt.show()
