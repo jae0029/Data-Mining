@@ -1,0 +1,113 @@
+((* extends 'latex/index.tex.j2' *))
+
+% ------------------------------------------------------------------
+% DOCUMENT CLASS
+% ------------------------------------------------------------------
+
+((* block docclass *))
+\documentclass[11pt]{article}
+((* endblock docclass *))
+
+% ------------------------------------------------------------------
+% PACKAGES
+% ------------------------------------------------------------------
+
+((* block packages *))
+((( super() )))
+
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\geometry{
+top=0.8in,
+bottom=0.8in,
+left=0.8in,
+right=0.8in
+}
+
+% Better fonts for XeLaTeX
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+
+% Better paragraph spacing
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+% Cleaner tables
+\renewcommand{\arraystretch}{1.15}
+
+% Nicer captions
+\captionsetup{
+font=small,
+labelfont=bf,
+justification=raggedright,
+singlelinecheck=false
+}
+
+% Better figure placement
+\floatplacement{figure}{htbp}
+
+\hypersetup{
+colorlinks=true,
+linkcolor=blue,
+urlcolor=blue,
+citecolor=blue
+}
+
+((* endblock packages *))
+
+% ------------------------------------------------------------------
+% TITLE
+% ------------------------------------------------------------------
+
+((* block title *))
+
+\title{} 
+\author{} 
+\date{}
+
+\maketitle
+
+((* endblock title *))
+
+% ------------------------------------------------------------------
+% REMOVE INPUT CELLS
+% ------------------------------------------------------------------
+
+((* block input_group *))
+((* endblock input_group *))
+
+% ------------------------------------------------------------------
+% REMOVE IN/OUT PROMPTS
+% ------------------------------------------------------------------
+
+((* block in_prompt *))
+((* endblock in_prompt *))
+
+((* block output_prompt *))
+((* endblock output_prompt *))
+
+% ------------------------------------------------------------------
+% OUTPUT CELLS
+% ------------------------------------------------------------------
+
+((* block output_group *))
+((( super() )))
+((* endblock output_group *))
+
+% ------------------------------------------------------------------
+% FIGURE STYLE
+% ------------------------------------------------------------------
+
+((* block figure scoped *))
+\begin{figure}[htbp]
+\centering
+((( super() )))
+\end{figure}
+((* endblock figure *))
